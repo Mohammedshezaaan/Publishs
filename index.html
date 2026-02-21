@@ -149,7 +149,11 @@ nav{
   cursor:pointer;
   transition:0.3s;
 }
-
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}
 .read-btn:hover{
   opacity:0.8;
 }
@@ -172,6 +176,8 @@ nav{
 <section class="blog-container" id="blogContainer">
 </section>
 
+<div class="posts-grid" id="posts-container"></div>
+
 <!-- FIREBASE -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -192,21 +198,40 @@ const db = getFirestore(app);
 
 const blogContainer = document.getElementById("blogContainer");
 
-async function loadPosts(){
-  const querySnapshot = await getDocs(collection(db, "articles"));
+async function loadPosts() {
+  const container = document.getElementById("posts-container");
+  container.innerHTML = "";
 
-  blogContainer.innerHTML = "";
+  const querySnapshot = await getDocs(collection(db, "articles"));
 
   querySnapshot.forEach((doc) => {
     const post = doc.data();
 
-    blogContainer.innerHTML += `
-      <div class="card">
-        <h3>${post.title}</h3>
-        <p>${post.description}</p>
-        <button class="read-btn" onclick="openArticle('${doc.id}')">Read More</button>
-      </div>
-    `;
+    // Clean HTML tags from content
+    const cleanText = post.content
+      ? post.content.replace(/<[^>]*>?/gm, "")
+      : "No content";
+
+    // Create preview
+    const preview = cleanText.substring(0, 100) + "...";
+
+    // Create card
+    const postElement = document.createElement("div");
+    postElement.classList.add("card");
+
+    postElement.innerHTML = `
+  <div class="card">
+    <div class="card-content">
+      <h3>${post.title}</h3>
+      <p>${preview}</p>
+      <button class="read-btn" onclick="openArticle('${doc.id}')">
+        Read More
+      </button>
+    </div>
+  </div>
+`;
+
+    container.appendChild(postElement);
   });
 }
 

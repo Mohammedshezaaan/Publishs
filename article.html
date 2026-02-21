@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Article | The untold stories</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: #e7e1e1;
+      color: #2e2d2d;
+    }
+
+    header {
+      padding: 30px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      border-bottom: 1px solid #eee;
+    }
+
+    header h1 {
+      letter-spacing: 4px;
+      font-weight: 400;
+    }
+
+    header a {
+      text-decoration: none;
+      color: black;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 100px auto;
+      background: white;
+      padding: 80px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+      animation: fadeIn 1s ease forwards;
+    }
+
+    h2 {
+      font-size: 48px;
+      margin-bottom: 40px;
+    }
+
+    .content {
+      font-size: 20px;
+      line-height: 1.9;
+      opacity: 0;
+      animation: fadeText 1.5s ease forwards;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeText {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>The Untold Stories</h1>
+  <a href="index.html">Home</a>
+</header>
+
+<div class="container">
+  <div id="article-container"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyCslexY_IfMIhxyTeLf7NPKcmE6Yn3APW4",
+  authDomain: "the-blog-3f39d.firebaseapp.com",
+  projectId: "the-blog-3f39d",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+const container = document.getElementById("article-container");
+
+if (id) {
+  const docRef = doc(db, "articles", id);
+  const docSnap = await getDoc(docRef);
+
+  if (docSnap.exists()) {
+    const data = docSnap.data();
+
+    container.innerHTML = `
+      <h2>${data.title}</h2>
+      <div class="content">${data.content}</div>
+    `;
+  } else {
+    container.innerHTML = "<h2>Article not found.</h2>";
+  }
+} else {
+  container.innerHTML = "<h2>No article selected.</h2>";
+}
+</script>
+
+</body>
+</html>

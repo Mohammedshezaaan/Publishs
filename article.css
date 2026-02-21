@@ -1,0 +1,64 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 25px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;   /* solid background */
+  z-index: 1000;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  font-size: 20px;
+  letter-spacing: 5px;
+  font-family: Georgia, serif;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: black;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 1px;
+  background: black;
+  transition: 0.3s;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  opacity: 0.6;
+}
+body {
+  margin: 0;
+  padding-top: 90px;  /* space for navbar */
+}
+.article-content {
+  max-width: 800px;
+  margin: 80px auto;
+  font-size: 20px;
+  line-height: 1.8;
+  font-family: 'Georgia', serif;
+  color: #111;
+}
+
+.drop-cap::first-letter {
+  font-size: 60px;
+  float: left;
+  line-height: 1;
+  padding-right: 10px;
+  font-weight: bold;
+}

@@ -1,182 +1,319 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>The Untold Stories</title>
 
-<!-- Google Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<style>
-:root{
-  --bg:#ffffff;
-  --text:#111;
-  --card:#f5f5f5;
-  --accent:#000;
-}
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-body.dark{
-  --bg:#111;
-  --text:#f5f5f5;
-  --card:#1c1c1c;
-  --accent:#fff;
-}
+<link rel="stylesheet" href="index.css">
 
-body{
-  margin:0;
-  font-family:'Poppins',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  transition:0.4s ease;
-}
+<link rel="icon" href="assets/logo.png">
 
-/* NAVBAR */
-nav{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:25px 70px;
-  border-bottom:1px solid #ddd;
-}
-
-.logo{
-  font-family:'Playfair Display',serif;
-  font-size:28px;
-  letter-spacing:1px;
-}
-
-.nav-buttons{
-  display:flex;
-  gap:15px;
-}
-
-.nav-buttons button{
-  padding:8px 16px;
-  border:none;
-  background:var(--accent);
-  color:var(--bg);
-  cursor:pointer;
-  transition:0.3s;
-}
-
-.nav-buttons button:hover{
-  opacity:0.8;
-  transform:translateY(-2px);
-}
-
-/* HERO */
-.hero{
-  text-align:center;
-  padding:100px 20px;
-}
-
-.hero h1{
-  font-family:'Playfair Display',serif;
-  font-size:60px;
-  margin:0;
-  animation:fadeDown 1s ease;
-}
-
-.hero p{
-  margin-top:20px;
-  font-size:18px;
-  color:gray;
-  animation:fadeUp 1.2s ease;
-}
-
-@keyframes fadeDown{
-  from{opacity:0; transform:translateY(-20px);}
-  to{opacity:1; transform:translateY(0);}
-}
-
-@keyframes fadeUp{
-  from{opacity:0; transform:translateY(20px);}
-  to{opacity:1; transform:translateY(0);}
-}
-
-/* BLOG GRID */
-.blog-container{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:40px;
-  padding:60px 80px;
-}
-.footer{
-  text-align:center;
-  padding:40px 20px;
-  margin-top:80px;
-  font-family:'Poppins',sans-serif;
-  font-size:14px;
-  opacity:0.6;
-  border-top:1px solid rgba(0,0,0,0.1);
-}
-
-.dark .footer{
-  border-top:1px solid rgba(255,255,255,0.1);
-}
-.card{
-  background:var(--card);
-  padding:25px;
-  border-radius:12px;
-  transition:0.4s;
-  opacity:0;
-  transform:translateY(20px);
-  animation:cardFade 0.8s forwards;
-}
-
-.card:hover{
-  transform:translateY(-8px);
-}
-
-@keyframes cardFade{
-  to{
-    opacity:1;
-    transform:translateY(0);
-  }
-}
-
-.card h3{
-  font-family:'Playfair Display',serif;
-}
-
-.read-btn{
-  margin-top:15px;
-  padding:8px 14px;
-  border:none;
-  background:var(--accent);
-  color:var(--bg);
-  cursor:pointer;
-  transition:0.3s;
-}
-.posts-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 40px;
-}
-.read-btn:hover{
-  opacity:0.8;
-}
-</style>
 </head>
+
 <body>
 
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+<div class="logo">
+
+<h2>The Untold Stories</h2>
+
+</div>
+
 <nav>
-  <div class="logo">The Untold Stories</div>
-  <div class="nav-buttons">
-    <button onclick="toggleDark()">Dark Mode</button>
-  </div>
+
+<ul>
+
+<li><a href="#">Home</a></li>
+
+<li><a href="#featured">Featured</a></li>
+
+<li><a href="#latest">Latest</a></li>
+
+<li><a href="#">About</a></li>
+
+</ul>
+
 </nav>
 
+<div class="nav-buttons">
+
+<button id="darkModeBtn">
+
+🌙
+
+</button>
+
+</div>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
 <section class="hero">
-  <h1>Stories That Matter</h1>
-  <p>Ink that remembers.</p>
+
+<div class="hero-content">
+
+<p class="small-title">
+
+Stories That Matter
+
+</p>
+
+<h1>
+
+Ink that remembers.
+
+</h1>
+
+<p>
+
+Every untold story deserves a reader.
+
+Every reader deserves a story worth remembering.
+
+</p>
+
+<a href="#latest" class="hero-btn">
+
+Explore Stories →
+
+</a>
+
+</div>
+
 </section>
 
-<section class="blog-container" id="blogContainer">
+<!-- ================= POPUP ================= -->
+
+<div id="publishPopup" class="publish-popup">
+
+<div class="popup-content">
+
+<span class="popup-tag">
+
+✨ JUST PUBLISHED
+
+</span>
+
+<h3 id="popupTitle">
+
+Loading...
+
+</h3>
+
+<a id="popupLink">
+
+Read Story →
+
+</a>
+
+</div>
+
+</div>
+
+<!-- ================= FEATURED ================= -->
+
+<section id="featured" class="featured-section">
+
+<div class="section-heading">
+
+<h2>
+
+Featured Story
+
+</h2>
+
+<p>
+
+Freshly written for today's readers.
+
+</p>
+
+</div>
+
+<div class="featured-card">
+
+<div class="featured-image">
+
+<img
+
+id="featuredImage"
+
+src="assets/default.jpg"
+
+alt="Featured Story"
+
+>
+
+</div>
+
+<div class="featured-text">
+
+<span class="featured-badge">
+
+NEW
+
+</span>
+
+<h2 id="featuredTitle">
+
+Loading...
+
+</h2>
+
+<p id="featuredDescription">
+
+Loading latest story...
+
+</p>
+
+<div class="meta">
+
+<span id="featuredDate">
+
+Today
+
+</span>
+
+<span>
+
+•
+
+</span>
+
+<span id="featuredReading">
+
+5 min read
+
+</span>
+
+</div>
+
+<a
+
+id="featuredButton"
+
+class="read-btn"
+
+href="#"
+
+>
+
+Read Story →
+
+</a>
+
+</div>
+
+</div>
+
 </section>
 
-<div class="posts-grid" id="posts-container"></div>
+<!-- ================= SEARCH ================= -->
+
+<section class="search-section">
+
+<input
+
+type="text"
+
+id="searchInput"
+
+placeholder="Search stories..."
+
+>
+
+</section>
+
+<!-- ================= LATEST ================= -->
+
+<section id="latest" class="latest-section">
+
+<div class="section-heading">
+
+<h2>
+
+Latest Stories
+
+</h2>
+
+<p>
+
+Every story has someone waiting to read it.
+
+</p>
+
+</div>
+
+<div id="storiesGrid" class="stories-grid">
+
+<!-- Firebase articles load here -->
+
+</div>
+
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+
+<section class="newsletter">
+
+<h2>
+
+Never miss a story.
+
+</h2>
+
+<p>
+
+One email.
+
+No spam.
+
+Only stories worth reading.
+
+</p>
+
+<div class="newsletter-box">
+
+<input
+
+type="email"
+
+placeholder="Your email"
+
+>
+
+<button>
+
+Subscribe
+
+</button>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+
+© 2026 The Untold Stories.
+
+Made with ❤️
+
+</p>
+
+</footer>
 
 <!-- FIREBASE -->
 <script type="module">
@@ -255,3 +392,6 @@ window.openArticle = function(id){
 </body>
 </html>
 
+
+</body>
+</html>
